@@ -1,0 +1,344 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow-x: auto;
+    font-family: Arial, sans-serif;
+    background-color: aliceblue;
+}
+
+/* Reset */
+* {
+    box-sizing: border-box;
+}
+
+/* Texto centrado */
+.center-text {
+    text-align: center;
+}
+
+/* Título "Vitapet" grande (páginas de inicio/registro) */
+.brand-title {
+    color: #000000;
+    font-size: 69px;
+    margin: 0 0 8px;
+}
+
+/* Título "Vitapet" grande con acento (recuperar contraseña) */
+.brand-title-accent {
+    color: #00a86b;
+    font-size: 39px;
+    margin: 0 0 8px;
+}
+
+/* Título "Vitapet" del sidebar en las páginas del panel */
+.sidebar-title {
+    color: #000000;
+    font-size: 40px;
+    margin: 0 0 8px;
+}
+
+/* Wrapper de páginas simples tipo "en construcción" */
+.placeholder-wrapper {
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* Logo */
+.main-logo {
+    width: 350px;
+    max-width: 350px;
+    height: auto;
+    margin-bottom: 8px;
+}
+
+/* Layout principal */
+.main-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Panel izquierdo */
+.info-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background: linear-gradient(180deg, #e0f2f1 0%, #cbd4d6 100%);
+    position: relative;
+}
+
+/* Panel derecho */
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: linear-gradient(180deg, #e8f5e9 0%, #ffffff 100%);
+    position: relative;
+}
+
+/* Fondo huellas */
+.info-panel::before,
+.container::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url(assets/Huella.png);
+    background-repeat: repeat;
+    background-size: 130px;
+    opacity: 0.02;
+    z-index: 0;
+}
+
+.info-panel > *,
+.container > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 16px;
+    margin: 8px 0 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: #00a86b;
+    box-shadow: 0 0 0 3px rgba(0,168,107,0.1);
+}
+
+
+/* Textos */
+h2, h3 {
+    color: #00a86b;
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    color: #777;
+    text-align: center;
+}
+
+/* Botones */
+button {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    background-color: #00a86b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #00965f;
+    transform: translateY(-2px);
+}
+
+
+/* Password */
+.password-container {
+    position: relative;
+    max-width: 400px;
+}
+
+.toggle-password,
+.toggle-password-Inicio {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #00a86b;
+}
+
+/* Form */
+.form-box {
+    width: 380px;
+    background: #f0fff7;
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: #dbeafe;
+    padding: 20px;
+    border-radius: 0 20px 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.sidebar li {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.sidebar li:hover {
+    background-color: #00965f;
+}
+
+.sidebar .active {
+    background-color: #00a86b;
+    color: white;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.sidebar-logo {
+    width: 180px;
+}
+
+/* Contenido */
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+/*HEADER*/
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.titles {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Botón derecha */
+.add-btn {
+    width: auto;
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Buscador */
+.search-box {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    max-width: 500px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 350px;
+    margin: auto;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.card img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+/* Acciones */
+.actions button {
+    margin: 5px 0;
+    font-size: 13px;
+    padding: 8px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.4);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#cancelLogout {
+    background: #9ac5ff;
+}
+
+.danger {
+    background: #ff6b6b;
+    color: white;
+}
+

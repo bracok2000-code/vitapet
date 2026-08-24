@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca - Vitapet</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div class="dashboard"> 
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="sidebar-title">Vitapet</h1>
+        <img src="assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
+
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">🐶 Mis Mascotas</a></li>
+                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li><a href="historial-medico.html">📄 Historial Médico</a></li>
+                <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
+                <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
+                <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
+                <li class="active"><a href="biblioteca.html">📚 Biblioteca</a></li>
+                <li><a href="razas.html">🐕 Razas</a></li>
+                <li><a href="configuracion.html">⚙️ Configuración</a></li>
+                <li><a href="#" id="logoutBtn">🚪 Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+
+        <button class="admin-btn">Panel Admin</button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content biblioteca">
+
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>📚 Biblioteca Educativa</h1>
+                <p>Consejos y guías para el cuidado de tu mascota</p>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active">📖 Tips de Cuidado</button>
+            <button class="tab">📋 Diccionario de Enfermedades</button>
+        </div>
+
+        <!-- Buscador -->
+        <div class="search-box">
+            <input type="text" placeholder="🔍 Buscar..." class="full-width-input">
+        </div>
+
+        <!-- Estado vacío -->
+        <div class="empty-state-box">
+            <div class="empty-icon">🔍</div>
+            <h3>No se encontraron resultados</h3>
+            <p>Aún no hay contenido disponible</p>
+        </div>
+
+    </main>
+
+</div>
+<div id="logoutModal" class="modal">
+    <div class="modal-content">
+        <h2>¿Cerrar sesión?</h2>
+        <p>¿Estás seguro que deseas salir de Vitapet?</p>
+
+        <div class="modal-actions">
+            <button id="cancelLogout">Cancelar 🐶</button>
+            <button id="confirmLogout" class="danger">Sí, salir 😿</button>
+        </div>
+    </div>
+</div>
+<script src="ui.js"></script>
+</body>
+</html>

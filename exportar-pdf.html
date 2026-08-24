@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exportar PDF - Vitapet</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="sidebar-title">Vitapet</h1>
+        <img src="assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
+
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">🐶 Mis Mascotas</a></li>
+                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li><a href="historial-medico.html">📄 Historial Médico</a></li>
+                <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
+                <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
+                <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
+                <li><a href="biblioteca.html">📚 Biblioteca</a></li>
+                <li><a href="razas.html">🐕 Razas</a></li>
+                <li><a href="configuracion.html">⚙️ Configuración</a></li>
+
+                <br><br>
+
+                <li><a href="#" id="logoutBtn">🚪 Cerrar Sesión</a></li>
+                <p class="footer-text">© 2026 Vitapet.</p>
+            </ul>
+        </nav>
+
+        <button class="admin-btn">Panel Admin</button>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="main-content">
+
+        <div class="header">
+            <div class="titles">
+                <h1>📄 Exportar Historial</h1>
+                <p>Genera un PDF con la información de tus mascotas</p>
+            </div>
+        </div>
+
+        <div class="form-box">
+
+            <label for="pet">Mascota</label>
+            <select id="pet">
+                <option>Mono</option>
+            </select>
+
+            <br><br>
+
+            <label>Información a incluir</label>
+
+            <div class="export-options">
+                <label><input type="checkbox" checked> Historial médico</label><br>
+                <label><input type="checkbox" checked> Vacunas y controles</label><br>
+                <label><input type="checkbox"> Recordatorios</label><br>
+                <label><input type="checkbox"> Peso y crecimiento</label><br>
+                <label><input type="checkbox"> Baños</label>
+            </div>
+
+            <br>
+
+            <label for="startDate">Fecha inicial</label>
+            <input type="date" id="startDate">
+
+            <label for="endDate">Fecha final</label>
+            <input type="date" id="endDate">
+
+            <button type="button">📥 Generar PDF</button>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Modal cerrar sesión -->
+<div id="logoutModal" class="modal">
+    <div class="modal-content">
+        <h2>¿Cerrar sesión?</h2>
+        <p>¿Estás seguro que deseas salir de Vitapet?</p>
+
+        <div class="modal-actions">
+            <button id="cancelLogout">Cancelar 🐶</button>
+            <button id="confirmLogout" class="danger">Sí, salir 😿</button>
+        </div>
+    </div>
+</div>
+
+<script src="ui.js"></script>
+
+</body>
+</html>

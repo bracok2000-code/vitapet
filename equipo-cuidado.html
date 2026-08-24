@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipo de Cuidado - Vitapet</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h1 class="sidebar-title">Vitapet</h1>
+        <img src="assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
+
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">🐶 Mis Mascotas</a></li>
+                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li><a href="historial-medico.html">📄 Historial Médico</a></li>
+                <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
+                <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
+                <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
+                <li><a href="biblioteca.html">📚 Biblioteca</a></li>
+                <li><a href="configuracion.html">⚙️ Configuración</a></li>
+
+                <br><br>
+
+                <li><a href="#" id="logoutBtn">🚪 Cerrar Sesión</a></li>
+                <p class="footer-text">© 2026 Vitapet.</p>
+            </ul>
+        </nav>
+
+        <button class="admin-btn">Panel Admin</button>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div class="titles">
+                <h1>👥 Equipo de Cuidado</h1>
+                <p>Gestiona las personas que pueden colaborar en el cuidado de tus mascotas</p>
+            </div>
+
+            <button class="add-btn">+ Invitar Cuidador</button>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                class="search-input"
+                placeholder="🔍 Buscar por nombre o correo..."
+            >
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>👤 María López</h3>
+                <p>maria@email.com</p>
+                <span>Rol: Cuidador</span>
+
+                <div class="actions">
+                    <button>✏️ Editar permisos</button>
+                    <button>❌ Eliminar acceso</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>👤 Carlos Pérez</h3>
+                <p>carlos@email.com</p>
+                <span>Rol: Familiar</span>
+
+                <div class="actions">
+                    <button>✏️ Editar permisos</button>
+                    <button>❌ Eliminar acceso</button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div id="logoutModal" class="modal">
+    <div class="modal-content">
+        <h2>¿Cerrar sesión?</h2>
+        <p>¿Estás seguro que deseas salir de Vitapet?</p>
+
+        <div class="modal-actions">
+            <button id="cancelLogout">Cancelar 🐶</button>
+            <button id="confirmLogout" class="danger">Sí, salir 😿</button>
+        </div>
+    </div>
+</div>
+
+<script src="ui.js"></script>
+
+</body>
+</html>

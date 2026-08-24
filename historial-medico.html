@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial Médico - Vitapet</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="sidebar-title">Vitapet</h1>
+        <img src="assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
+
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">🐶 Mis Mascotas</a></li>
+                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li class="active"><a href="historial-medico.html">📄 Historial Médico</a></li>
+                <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
+                <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
+                <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
+                <li><a href="biblioteca.html">📚 Biblioteca</a></li>
+                <li><a href="razas.html">🐕 Razas</a></li>
+                <li><a href="configuracion.html">⚙️ Configuración</a></li>
+                <li><a href="#" id="logoutBtn">🚪 Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+
+        <button class="admin-btn">Panel Admin</button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+
+        <div class="header">
+            <div class="titles">
+                <h1>📄 Historial Médico</h1>
+                <p>Consulta y gestiona el historial de salud de tus mascotas</p>
+            </div>
+
+            <button class="add-btn">+ Agregar Registro</button>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                class="search-input"
+                placeholder="🔍 Buscar por tipo de registro o fecha..."
+            >
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>💉 Vacunación</h3>
+                <p>Vacuna antirrábica aplicada</p>
+                <span>📅 15/08/2026</span>
+
+                <div class="actions">
+                    <button>👁️ Ver detalle</button>
+                    <button>✏️ Editar</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🩺 Consulta veterinaria</h3>
+                <p>Chequeo general y control de peso</p>
+                <span>📅 10/07/2026</span>
+
+                <div class="actions">
+                    <button>👁️ Ver detalle</button>
+                    <button>✏️ Editar</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💊 Medicación</h3>
+                <p>Tratamiento para dermatitis</p>
+                <span>📅 02/06/2026</span>
+
+                <div class="actions">
+                    <button>👁️ Ver detalle</button>
+                    <button>✏️ Editar</button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Modal cerrar sesión -->
+<div id="logoutModal" class="modal">
+    <div class="modal-content">
+        <h2>¿Cerrar sesión?</h2>
+        <p>¿Estás seguro que deseas salir de Vitapet?</p>
+
+        <div class="modal-actions">
+            <button id="cancelLogout">Cancelar 🐶</button>
+            <button id="confirmLogout" class="danger">Sí, salir 😿</button>
+        </div>
+    </div>
+</div>
+
+<script src="ui.js"></script>
+
+</body>
+</html>

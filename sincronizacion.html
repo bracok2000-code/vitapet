@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sincronización - Vitapet</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="sidebar-title">Vitapet</h1>
+        <img src="assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
+
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">🐶 Mis Mascotas</a></li>
+                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li><a href="historial-medico.html">📄 Historial Médico</a></li>
+                <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
+                <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
+                <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
+                <li><a href="biblioteca.html">📚 Biblioteca</a></li>
+                <li><a href="razas.html">🐕 Razas</a></li>
+                <li><a href="configuracion.html">⚙️ Configuración</a></li>
+
+                <br><br>
+
+                <li><a href="#" id="logoutBtn">🚪 Cerrar Sesión</a></li>
+                <p class="footer-text">© 2026 Vitapet.</p>
+            </ul>
+        </nav>
+
+        <button class="admin-btn">Panel Admin</button>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="main-content">
+
+        <div class="header">
+            <div class="titles">
+                <h1>📅 Sincronización de Calendario</h1>
+                <p>Conecta Vitapet con tus calendarios favoritos</p>
+            </div>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>📱 Google Calendar</h3>
+                <p>Sincroniza vacunas, citas y recordatorios.</p>
+
+                <div class="actions">
+                    <button>Conectar</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🍎 Apple Calendar</h3>
+                <p>Visualiza los eventos de tus mascotas en todos tus dispositivos.</p>
+
+                <div class="actions">
+                    <button>Conectar</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📧 Outlook Calendar</h3>
+                <p>Mantén tus recordatorios sincronizados con Microsoft.</p>
+
+                <div class="actions">
+                    <button>Conectar</button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Modal cerrar sesión -->
+<div id="logoutModal" class="modal">
+    <div class="modal-content">
+        <h2>¿Cerrar sesión?</h2>
+        <p>¿Estás seguro que deseas salir de Vitapet?</p>
+
+        <div class="modal-actions">
+            <button id="cancelLogout">Cancelar 🐶</button>
+            <button id="confirmLogout" class="danger">Sí, salir 😿</button>
+        </div>
+    </div>
+</div>
+
+<script src="ui.js"></script>
+
+</body>
+</html>

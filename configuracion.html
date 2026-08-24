@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - Vitapet</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="sidebar-title">Vitapet</h1>
+        <img src="assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
+
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">🐶 Mis Mascotas</a></li>
+                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li><a href="historial-medico.html">📄 Historial Médico</a></li>
+                <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
+                <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
+                <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
+                <li><a href="biblioteca.html">📚 Biblioteca</a></li>
+                <li><a href="razas.html">🐕 Razas</a></li>
+                <li class="active"><a href="configuracion.html">⚙️ Configuración</a></li>
+                <li><a href="#" id="logoutBtn">🚪 Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+
+        <button class="admin-btn">Panel Admin</button>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="main-content">
+
+        <div class="header">
+            <div class="titles">
+                <h1>⚙️ Configuración</h1>
+                <p>Personaliza tu experiencia en Vitapet</p>
+            </div>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>👤 Perfil</h3>
+                <p>Actualiza tu nombre y correo electrónico.</p>
+
+                <div class="actions">
+                    <button>Editar perfil</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔒 Seguridad</h3>
+                <p>Cambia tu contraseña y gestiona el acceso a tu cuenta.</p>
+
+                <div class="actions">
+                    <button>Cambiar contraseña</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔔 Notificaciones</h3>
+                <p>Configura alertas por correo electrónico y notificaciones push.</p>
+
+                <div class="actions">
+                    <button>Administrar</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📅 Calendario</h3>
+                <p>Gestiona la sincronización con tu calendario personal.</p>
+
+                <div class="actions">
+                    <button>Configurar</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🌙 Apariencia</h3>
+                <p>Personaliza el aspecto visual de la aplicación.</p>
+
+                <div class="actions">
+                    <button>Personalizar</button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Modal cerrar sesión -->
+<div id="logoutModal" class="modal">
+    <div class="modal-content">
+        <h2>¿Cerrar sesión?</h2>
+        <p>¿Estás seguro que deseas salir de Vitapet?</p>
+
+        <div class="modal-actions">
+            <button id="cancelLogout">Cancelar 🐶</button>
+            <button id="confirmLogout" class="danger">Sí, salir 😿</button>
+        </div>
+    </div>
+</div>
+
+<script src="ui.js"></script>
+
+</body>
+</html>
