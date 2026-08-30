@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     confirmBtn.addEventListener("click", () => {
         localStorage.removeItem("user");
-        window.location.href = "inicio.html";
+        window.location.href = "../auth/inicio.html";
     });
 
     window.addEventListener("click", (e) => {
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
         card.classList.add("card");
 
         card.innerHTML = `
-    <img src="assets/FondoMono.png" alt="Mascota">
+    <img src="../../assets/FondoMono.png" alt="Mascota">
     <h3>${nombre}</h3>
     <p>Perro - Raza desconocida</p>
     <span>Edad desconocida</span>

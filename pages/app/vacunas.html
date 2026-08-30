@@ -2,24 +2,25 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard Vitapet</title>
-    <link rel="stylesheet" href="estilos.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vacunas y Controles - Vitapet</title>
+    <link rel="stylesheet" href="../../css/estilos.css">
 </head>
+
 <body>
- 
+
 <div class="dashboard">
 
-    <!-- Sidebar -->
     <aside class="sidebar">
         <h1 class="sidebar-title">Vitapet</h1>
-        <img src="assets/Logo-Vitapet2.png" class="sidebar-logo">
+        <img src="../../assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
 
         <nav>
             <ul>
-                <li class="active"><a href="dashboard.html">🐶 Mis Mascotas</a></li>
+                <li><a href="dashboard.html">🐶 Mis Mascotas</a></li>
                 <li><a href="calendario.html">📅 Calendario</a></li>
                 <li><a href="historial-medico.html">📄 Historial Médico</a></li>
-                <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
+                <li class="active"><a href="vacunas.html">💉 Vacunas y Controles</a></li>
                 <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
                 <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
                 <li><a href="biblioteca.html">📚 Biblioteca</a></li>
@@ -32,51 +33,48 @@
         <button class="admin-btn">Panel Admin</button>
     </aside>
 
-    <!-- Contenido -->
     <main class="main-content">
 
-        <!-- HEADER -->
         <div class="header">
             <div class="titles">
-                <h1>Mis Mascotas</h1>
-                <p>Gestiona la información y salud de tus compañeros</p>
+                <h1>💉 Vacunas y Controles</h1>
+                <p>Gestiona las vacunas y controles médicos de tus mascotas</p>
             </div>
 
-            <button class="add-btn" id="addPetBtn">+Agregar Mascota</button>
+            <button class="add-btn">+ Registrar Vacuna</button>
         </div>
 
-        <!-- BUSCADOR -->
         <div class="search-box">
-            <input type="text" class="search-input" placeholder="🔍 Buscar por nombre, especie o raza...">
+            <input
+                type="text"
+                class="search-input"
+                placeholder="🔍 Buscar por mascota, vacuna o fecha..."
+            >
         </div>
 
-        <!-- CARDS -->
         <div class="cards">
 
             <div class="card">
-                <img src="assets/FondoMono.png" alt="Mascota">
-                <h3>Mono</h3>
-                <p>Perro - Pitbull</p>
-                <span>7 años</span>
+                <h3>💉 Vacuna Antirrábica</h3>
+                <p>Mascota: <strong>Mono</strong></p>
+                <span>📅 Aplicada: 20/08/2026</span><br>
+                <span>⏰ Próxima dosis: 20/08/2027</span>
 
                 <div class="actions">
-                    <button>&#9998; Editar</button>
-                    <button onclick="window.location.href='vacunas.html'">
-    &#10084; Ver Salud
-</button>
-                    <a href="recordatorios.html">
-    <button>🔔 Ver Recordatorios</button>
-</a>
-                    <button>&#43; Agregar Registro</button>
-                    <button onclick="window.location.href='exportar-pdf.html'">
-    &#128196; Exportar PDF
-</button>
-                    <button onclick="window.location.href='equipo-cuidado.html'">
-    &#128101; Administrar Equipo de Cuidado
-</button>
-                    <button onclick="window.location.href='sincronizacion.html'">
-    &#128197; Sincronizar con Calendario
-</button>
+                    <button>✏️ Editar</button>
+                    <button>📄 Ver detalle</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🩺 Control General</h3>
+                <p>Mascota: <strong>Mono</strong></p>
+                <span>📅 Último control: 15/07/2026</span><br>
+                <span>📅 Próximo control: 15/01/2027</span>
+
+                <div class="actions">
+                    <button>✏️ Editar</button>
+                    <button>📄 Ver detalle</button>
                 </div>
             </div>
 
@@ -86,7 +84,6 @@
 
 </div>
 
-<!-- MODAL -->
 <div id="logoutModal" class="modal">
     <div class="modal-content">
         <h2>¿Cerrar sesión?</h2>
@@ -99,6 +96,7 @@
     </div>
 </div>
 
-<script src="ui.js"></script>
+<script src="../../js/ui.js"></script>
+
 </body>
 </html>

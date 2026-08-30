@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Vitapet</title>
+    <link rel="stylesheet" href="../../css/estilos.css">
+</head>
+<body>
+ 
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="sidebar-title">Vitapet</h1>
+        <img src="../../assets/Logo-Vitapet2.png" class="sidebar-logo">
+
+        <nav>
+            <ul>
+                <li class="active"><a href="dashboard.html">🐶 Mis Mascotas</a></li>
+                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li><a href="historial-medico.html">📄 Historial Médico</a></li>
+                <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
+                <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
+                <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
+                <li><a href="biblioteca.html">📚 Biblioteca</a></li>
+                <li><a href="razas.html">🐕 Razas</a></li>
+                <li><a href="configuracion.html">⚙️ Configuración</a></li>
+                <li><a href="#" id="logoutBtn">🚪 Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+
+        <button class="admin-btn">Panel Admin</button>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="titles">
+                <h1>Mis Mascotas</h1>
+                <p>Gestiona la información y salud de tus compañeros</p>
+            </div>
+
+            <button class="add-btn" id="addPetBtn">+Agregar Mascota</button>
+        </div>
+
+        <!-- BUSCADOR -->
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="🔍 Buscar por nombre, especie o raza...">
+        </div>
+
+        <!-- CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <img src="../../assets/FondoMono.png" alt="Mascota">
+                <h3>Mono</h3>
+                <p>Perro - Pitbull</p>
+                <span>7 años</span>
+
+                <div class="actions">
+                    <button>&#9998; Editar</button>
+                    <button onclick="window.location.href='vacunas.html'">
+    &#10084; Ver Salud
+</button>
+                    <a href="recordatorios.html">
+    <button>🔔 Ver Recordatorios</button>
+</a>
+                    <button>&#43; Agregar Registro</button>
+                    <button onclick="window.location.href='../tools/exportar-pdf.html'">
+    &#128196; Exportar PDF
+</button>
+                    <button onclick="window.location.href='../tools/equipo-cuidado.html'">
+    &#128101; Administrar Equipo de Cuidado
+</button>
+                    <button onclick="window.location.href='../tools/sincronizacion.html'">
+    &#128197; Sincronizar con Calendario
+</button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- MODAL -->
+<div id="logoutModal" class="modal">
+    <div class="modal-content">
+        <h2>¿Cerrar sesión?</h2>
+        <p>¿Estás seguro que deseas salir de Vitapet?</p>
+
+        <div class="modal-actions">
+            <button id="cancelLogout">Cancelar 🐶</button>
+            <button id="confirmLogout" class="danger">Sí, salir 😿</button>
+        </div>
+    </div>
+</div>
+
+<script src="../../js/ui.js"></script>
+</body>
+</html>

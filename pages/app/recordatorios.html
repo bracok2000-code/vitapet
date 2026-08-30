@@ -3,25 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vacunas y Controles - Vitapet</title>
-    <link rel="stylesheet" href="estilos.css">
+    <title>Recordatorios - Vitapet</title>
+    <link rel="stylesheet" href="../../css/estilos.css">
 </head>
 
 <body>
 
 <div class="dashboard">
 
+    <!-- Sidebar -->
     <aside class="sidebar">
         <h1 class="sidebar-title">Vitapet</h1>
-        <img src="assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
+        <img src="../../assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
 
         <nav>
             <ul>
                 <li><a href="dashboard.html">🐶 Mis Mascotas</a></li>
                 <li><a href="calendario.html">📅 Calendario</a></li>
                 <li><a href="historial-medico.html">📄 Historial Médico</a></li>
-                <li class="active"><a href="vacunas.html">💉 Vacunas y Controles</a></li>
-                <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
+                <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
+                <li class="active"><a href="recordatorios.html">⏰ Recordatorios</a></li>
                 <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
                 <li><a href="biblioteca.html">📚 Biblioteca</a></li>
                 <li><a href="razas.html">🐕 Razas</a></li>
@@ -33,48 +34,58 @@
         <button class="admin-btn">Panel Admin</button>
     </aside>
 
+    <!-- Contenido -->
     <main class="main-content">
 
         <div class="header">
             <div class="titles">
-                <h1>💉 Vacunas y Controles</h1>
-                <p>Gestiona las vacunas y controles médicos de tus mascotas</p>
+                <h1>⏰ Recordatorios</h1>
+                <p>Organiza las actividades y cuidados de tus mascotas</p>
             </div>
 
-            <button class="add-btn">+ Registrar Vacuna</button>
+            <button class="add-btn">+ Crear Recordatorio</button>
         </div>
 
         <div class="search-box">
             <input
                 type="text"
                 class="search-input"
-                placeholder="🔍 Buscar por mascota, vacuna o fecha..."
+                placeholder="🔍 Buscar por mascota, tipo o fecha..."
             >
         </div>
 
         <div class="cards">
 
             <div class="card">
-                <h3>💉 Vacuna Antirrábica</h3>
-                <p>Mascota: <strong>Mono</strong></p>
-                <span>📅 Aplicada: 20/08/2026</span><br>
-                <span>⏰ Próxima dosis: 20/08/2027</span>
+                <h3>💉 Vacuna antirrábica</h3>
+                <p>Mono • 20 de agosto de 2026</p>
+                <span>📧 Correo y 🔔 Notificación push</span>
 
                 <div class="actions">
                     <button>✏️ Editar</button>
-                    <button>📄 Ver detalle</button>
+                    <button>🔕 Posponer</button>
                 </div>
             </div>
 
             <div class="card">
-                <h3>🩺 Control General</h3>
-                <p>Mascota: <strong>Mono</strong></p>
-                <span>📅 Último control: 15/07/2026</span><br>
-                <span>📅 Próximo control: 15/01/2027</span>
+                <h3>🛁 Baño programado</h3>
+                <p>Mono • 25 de agosto de 2026</p>
+                <span>🔔 Notificación push</span>
 
                 <div class="actions">
                     <button>✏️ Editar</button>
-                    <button>📄 Ver detalle</button>
+                    <button>🔕 Posponer</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💊 Medicamento</h3>
+                <p>Mono • 30 de agosto de 2026</p>
+                <span>📧 Correo electrónico</span>
+
+                <div class="actions">
+                    <button>✏️ Editar</button>
+                    <button>🔕 Posponer</button>
                 </div>
             </div>
 
@@ -84,6 +95,7 @@
 
 </div>
 
+<!-- Modal cerrar sesión -->
 <div id="logoutModal" class="modal">
     <div class="modal-content">
         <h2>¿Cerrar sesión?</h2>
@@ -96,7 +108,7 @@
     </div>
 </div>
 
-<script src="ui.js"></script>
+<script src="../../js/ui.js"></script>
 
 </body>
 </html>

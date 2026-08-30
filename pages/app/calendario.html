@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Razas - Vitapet</title>
-    <link rel="stylesheet" href="estilos.css">
+    <title>Calendario - Vitapet</title>
+    <link rel="stylesheet" href="../../css/estilos.css">
 </head>
 
 <body>
@@ -14,18 +14,18 @@
     <!-- Sidebar -->
     <aside class="sidebar">
         <h1 class="sidebar-title">Vitapet</h1>
-        <img src="assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
+        <img src="../../assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
 
         <nav>
             <ul>
                 <li><a href="dashboard.html">🐶 Mis Mascotas</a></li>
-                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li class="active"><a href="calendario.html">📅 Calendario</a></li>
                 <li><a href="historial-medico.html">📄 Historial Médico</a></li>
                 <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
                 <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
                 <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
                 <li><a href="biblioteca.html">📚 Biblioteca</a></li>
-                <li class="active"><a href="razas.html">🐕 Razas</a></li>
+                <li><a href="razas.html">🐕 Razas</a></li>
                 <li><a href="configuracion.html">⚙️ Configuración</a></li>
                 <li><a href="#" id="logoutBtn">🚪 Cerrar Sesión</a></li>
             </ul>
@@ -39,52 +39,31 @@
 
         <div class="header">
             <div class="titles">
-                <h1>🐕 Razas</h1>
-                <p>Explora las razas disponibles por categoría</p>
+                <h1>📅 Calendario</h1>
+                <p>Visualiza los eventos importantes de tus mascotas</p>
             </div>
-        </div>
 
-        <div class="search-box">
-            <input
-                type="text"
-                class="search-input"
-                placeholder="🔍 Buscar por raza o categoría..."
-            >
+            <button class="add-btn">+ Nuevo Evento</button>
         </div>
 
         <div class="cards">
 
             <div class="card">
-                <img src="assets/FondoMono.png" alt="Pitbull">
-                <h3>Pitbull</h3>
-                <p>🐶 Perro</p>
-                <span>Atlético, leal y protector</span>
+                <h3>📅 Agosto 2026</h3>
 
-                <div class="actions">
-                    <button>📄 Ver información</button>
-                </div>
+                <p>20 • 💉 Vacuna antirrábica - Mono</p>
+                <p>25 • 🛁 Baño programado - Mono</p>
+                <p>30 • 💊 Medicamento - Mono</p>
+
             </div>
 
             <div class="card">
-                <img src="assets/FondoMono.png" alt="Persa">
-                <h3>Persa</h3>
-                <p>🐱 Gato</p>
-                <span>Tranquilo y cariñoso</span>
+                <h3>🔔 Próximos eventos</h3>
 
-                <div class="actions">
-                    <button>📄 Ver información</button>
-                </div>
-            </div>
+                <p>💉 Vacuna en 5 días</p>
+                <p>🛁 Baño en 10 días</p>
+                <p>💊 Medicamento en 15 días</p>
 
-            <div class="card">
-                <img src="assets/FondoMono.png" alt="Periquito">
-                <h3>Periquito Australiano</h3>
-                <p>🦜 Ave</p>
-                <span>Sociable y activo</span>
-
-                <div class="actions">
-                    <button>📄 Ver información</button>
-                </div>
             </div>
 
         </div>
@@ -106,7 +85,7 @@
     </div>
 </div>
 
-<script src="ui.js"></script>
+<script src="../../js/ui.js"></script>
 
 </body>
 </html>

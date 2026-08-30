@@ -36,7 +36,7 @@ if (loginForm && document.title.includes("Inicio")) {
         localStorage.setItem("user", email);
 
         alert("✅ Inicio de sesión exitoso");
-        window.location.href = "dashboard.html";
+        window.location.href = "../app/dashboard.html";
     });
 }
 

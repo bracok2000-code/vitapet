@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notificaciones - Vitapet</title>
-    <link rel="stylesheet" href="estilos.css">
+    <title>Historial Médico - Vitapet</title>
+    <link rel="stylesheet" href="../../css/estilos.css">
 </head>
 
 <body>
@@ -14,16 +14,16 @@
     <!-- Sidebar -->
     <aside class="sidebar">
         <h1 class="sidebar-title">Vitapet</h1>
-        <img src="assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
+        <img src="../../assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
 
         <nav>
             <ul>
                 <li><a href="dashboard.html">🐶 Mis Mascotas</a></li>
                 <li><a href="calendario.html">📅 Calendario</a></li>
-                <li><a href="historial-medico.html">📄 Historial Médico</a></li>
+                <li class="active"><a href="historial-medico.html">📄 Historial Médico</a></li>
                 <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
                 <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
-                <li class="active"><a href="notificaciones.html">🔔 Notificaciones</a></li>
+                <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
                 <li><a href="biblioteca.html">📚 Biblioteca</a></li>
                 <li><a href="razas.html">🐕 Razas</a></li>
                 <li><a href="configuracion.html">⚙️ Configuración</a></li>
@@ -34,47 +34,58 @@
         <button class="admin-btn">Panel Admin</button>
     </aside>
 
-    <!-- Contenido -->
+    <!-- Contenido principal -->
     <main class="main-content">
 
         <div class="header">
             <div class="titles">
-                <h1>🔔 Notificaciones</h1>
-                <p>Mantente al día con los cuidados de tus mascotas</p>
+                <h1>📄 Historial Médico</h1>
+                <p>Consulta y gestiona el historial de salud de tus mascotas</p>
             </div>
 
-            <button class="add-btn">Marcar todas como leídas</button>
+            <button class="add-btn">+ Agregar Registro</button>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                class="search-input"
+                placeholder="🔍 Buscar por tipo de registro o fecha..."
+            >
         </div>
 
         <div class="cards">
 
             <div class="card">
-                <h3>💉 Vacuna próxima</h3>
-                <p>La vacuna antirrábica de <strong>Mono</strong> vence en 5 días.</p>
-                <span>Hace 10 minutos</span>
+                <h3>💉 Vacunación</h3>
+                <p>Vacuna antirrábica aplicada</p>
+                <span>📅 15/08/2026</span>
 
                 <div class="actions">
                     <button>👁️ Ver detalle</button>
+                    <button>✏️ Editar</button>
                 </div>
             </div>
 
             <div class="card">
-                <h3>🛁 Baño programado</h3>
-                <p>Mono tiene un baño programado para el 25 de agosto.</p>
-                <span>Hace 1 hora</span>
+                <h3>🩺 Consulta veterinaria</h3>
+                <p>Chequeo general y control de peso</p>
+                <span>📅 10/07/2026</span>
 
                 <div class="actions">
                     <button>👁️ Ver detalle</button>
+                    <button>✏️ Editar</button>
                 </div>
             </div>
 
             <div class="card">
-                <h3>💊 Medicamento pendiente</h3>
-                <p>Es momento de administrar el medicamento de Mono.</p>
-                <span>Hace 2 horas</span>
+                <h3>💊 Medicación</h3>
+                <p>Tratamiento para dermatitis</p>
+                <span>📅 02/06/2026</span>
 
                 <div class="actions">
                     <button>👁️ Ver detalle</button>
+                    <button>✏️ Editar</button>
                 </div>
             </div>
 
@@ -97,7 +108,7 @@
     </div>
 </div>
 
-<script src="ui.js"></script>
+<script src="../../js/ui.js"></script>
 
 </body>
 </html>
