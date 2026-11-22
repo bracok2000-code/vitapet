@@ -1,96 +1,110 @@
-// MOSTRAR / OCULTAR PASSWORD 👁️
+/**
+ * Módulo de autenticación en el frontend (VitaPet).
+ * Conecta los formularios de Login y Registro con api/auth.php (PHP + MySQL).
+ */
 
-document.querySelectorAll('.toggle-password, .toggle-password-Inicio')
-.forEach(icon => {
+const AUTH_API_URL = '../../api/auth.php';
+
+// Mostrar / ocultar contraseña
+document.querySelectorAll('.toggle-password, .toggle-password-Inicio').forEach((icon) => {
     icon.addEventListener('click', () => {
-        const input = icon.parentElement.querySelector("input");
+        const input = icon.parentElement.querySelector('input');
+        if (!input) return;
 
-        if (input.type === "password") {
-            input.type = "text";
-            icon.textContent = "🙈";
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.textContent = '🙈';
         } else {
-            input.type = "password";
-            icon.textContent = "👁️";
+            input.type = 'password';
+            icon.textContent = '👁️';
         }
     });
 });
 
+// Inicio de sesión (Login)
+const loginForm = document.querySelector('form');
 
+if (loginForm && document.title.includes('Inicio')) {
+    loginForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
 
-// LOGIN
+        const correo = document.getElementById('email').value.trim();
+        const contrasena = document.getElementById('password').value;
 
-const loginForm = document.querySelector("form");
-
-if (loginForm && document.title.includes("Inicio")) {
-    loginForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-
-        const email = document.getElementById("email").value;
-        const password = document.getElementById("password").value;
-
-        if (!email || !password) {
-            alert("⚠️ Completa todos los campos");
+        if (!correo || !contrasena) {
+            alert('⚠️ Completa todos los campos.');
             return;
         }
 
-        localStorage.setItem("user", email);
+        try {
+            const response = await fetch(`${AUTH_API_URL}?action=login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ correo, contrasena }),
+            });
 
-        alert("✅ Inicio de sesión exitoso");
-        window.location.href = "../app/dashboard.html";
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                alert(`❌ ${result.message || 'No se pudo iniciar sesión.'}`);
+                return;
+            }
+
+            localStorage.setItem('user', JSON.stringify(result.usuario));
+            alert(`✅ Bienvenido(a), ${result.usuario.nombre_completo}`);
+            window.location.href = '../app/dashboard.html';
+        } catch (error) {
+            alert('❌ Error de conexión con el servidor. Verifica que Apache y MySQL estén activos en XAMPP.');
+        }
     });
 }
 
+// Registro de usuario
+if (document.title.includes('Registro')) {
+    const registerForm = document.querySelector('form');
 
+    if (registerForm) {
+        registerForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
 
+            const nombreCompleto = document.getElementById('fullname').value.trim();
+            const correo = document.getElementById('email').value.trim();
+            const contrasena = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
 
-// REGISTRO
+            if (!nombreCompleto || !correo || !contrasena || !confirmPassword) {
+                alert('⚠️ Todos los campos son obligatorios.');
+                return;
+            }
 
-if (document.title.includes("Registro")) {
-    const form = document.querySelector("form");
+            if (contrasena !== confirmPassword) {
+                alert('⚠️ Las contraseñas no coinciden.');
+                return;
+            }
 
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
+            try {
+                const response = await fetch(`${AUTH_API_URL}?action=register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nombre_completo: nombreCompleto,
+                        correo,
+                        contrasena,
+                    }),
+                });
 
-        const name = document.getElementById("fullname").value;
-        const email = document.getElementById("email").value;
-        const password = document.getElementById("password").value;
-        const confirm = document.getElementById("confirmPassword").value;
+                const result = await response.json();
 
-        if (!name || !email || !password || !confirm) {
-            alert("⚠️ Todos los campos son obligatorios");
-            return;
-        }
+                if (!response.ok || !result.success) {
+                    alert(`❌ ${result.message || 'No se pudo crear la cuenta.'}`);
+                    return;
+                }
 
-        if (password !== confirm) {
-            alert("❌ Las contraseñas no coinciden");
-            return;
-        }
-
-        localStorage.setItem("user", email);
-
-        alert("🎉 Cuenta creada correctamente");
-        window.location.href = "inicio.html";
-    });
+                alert('✅ Cuenta creada correctamente. Ahora puedes iniciar sesión.');
+                window.location.href = 'inicio.html';
+            } catch (error) {
+                alert('❌ Error de conexión con el servidor. Verifica que Apache y MySQL estén activos en XAMPP.');
+            }
+        });
+    }
 }
-
-
-
-// RECUPERAR CONTRASEÑA
-
-if (document.title.includes("Recuperar")) {
-    const form = document.querySelector("form");
-
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
-
-        const email = document.getElementById("email").value;
-
-        if (!email) {
-            alert("⚠️ Ingresa tu correo");
-            return;
-        }
-
-        alert("📩 Instrucciones enviadas (simulado)");
-    });
-}
-

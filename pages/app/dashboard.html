@@ -86,7 +86,47 @@
 
 </div>
 
-<!-- MODAL -->
+<!-- MODAL CRUD MASCOTA -->
+<div id="petModal" class="modal">
+    <div class="modal-content">
+        <h2 id="petModalTitle">Agregar Mascota</h2>
+        <form id="petForm">
+            <input type="hidden" id="petId">
+
+            <label for="petNombre">Nombre:</label><br>
+            <input type="text" id="petNombre" required placeholder="Ej. Max"><br><br>
+
+            <label for="petEspecie">Especie:</label><br>
+            <select id="petEspecie" required>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+                <option value="ave">Ave</option>
+            </select><br><br>
+
+            <label for="petRaza">Raza:</label><br>
+            <select id="petRaza" required></select><br><br>
+
+            <label for="petSexo">Sexo:</label><br>
+            <select id="petSexo" required>
+                <option value="macho">Macho</option>
+                <option value="hembra">Hembra</option>
+            </select><br><br>
+
+            <label for="petFechaNacimiento">Fecha de Nacimiento:</label><br>
+            <input type="date" id="petFechaNacimiento" required><br><br>
+
+            <label for="petPeso">Peso (kg):</label><br>
+            <input type="number" id="petPeso" step="0.01" min="0" placeholder="Ej. 12.5"><br><br>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelPetBtn">Cancelar</button>
+                <button type="submit" class="add-btn">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL CERRAR SESIÓN -->
 <div id="logoutModal" class="modal">
     <div class="modal-content">
         <h2>¿Cerrar sesión?</h2>
@@ -100,5 +140,6 @@
 </div>
 
 <script src="../../js/ui.js"></script>
+<script src="../../js/mascotas.js"></script>
 </body>
 </html>
