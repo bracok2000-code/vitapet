@@ -130,7 +130,7 @@ CREATE TABLE `mascotas` (
   KEY `Mascotas_fk4` (`id_raza`),
   CONSTRAINT `Mascotas_fk1` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`),
   CONSTRAINT `Mascotas_fk4` FOREIGN KEY (`id_raza`) REFERENCES `razas` (`id_raza`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -276,7 +276,7 @@ CREATE TABLE `usuarios` (
   `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`id_usuario`),
   UNIQUE KEY `correo` (`correo`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -285,7 +285,7 @@ CREATE TABLE `usuarios` (
 
 LOCK TABLES `usuarios` WRITE;
 /*!40000 ALTER TABLE `usuarios` DISABLE KEYS */;
-INSERT INTO `usuarios` VALUES (1,'BRAYHAN RAFAEL CARCAMO OSUNA','bryancar133@gmail.com','Bqwert1*','admin',1,'2026-05-21 02:43:48'),(2,'CAROLINA OSUNA RODRIGUEZ','carolayosuna@outlook.com','Osuna2000#','propietario',1,'2026-05-21 02:43:48'),(3,'RAFAEL CARCAMO','rafacar2000@hotmal.com','rafaCarca1979.','propietario',0,'2026-05-21 02:43:48');
+INSERT INTO `usuarios` VALUES (1,'BRAYHAN RAFAEL CARCAMO OSUNA','bryancar133@gmail.com','Bqwert1*','admin',1,'2026-05-21 02:43:48'),(2,'CAROLINA OSUNA RODRIGUEZ','carolayosuna@outlook.com','Osuna2000#','propietario',1,'2026-05-21 02:43:48'),(3,'RAFAEL CARCAMO','rafacar2000@hotmal.com','rafaCarca1979.','propietario',0,'2026-05-21 02:43:48'),(4,'Prueba VitaPet','prueba.vitapet@test.com','$2y$10$3JTF0/yxYaYClo8DoqyUGOzZ11TIgUwY56Lr5/ko208icm5Bst2VK','propietario',1,'2026-11-22 02:03:28');
 /*!40000 ALTER TABLE `usuarios` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -328,4 +328,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-21 19:57:40
+-- Dump completed on 2026-12-06 18:35:05

@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
-session_start();
 
 require_once __DIR__ . '/../config/Database.php';
+require_once __DIR__ . '/../config/SessionManager.php';
 
 /**
  * Controlador de autenticación de usuarios (Login, Registro, Sesión y Cierre de Sesión).
@@ -13,10 +13,13 @@ require_once __DIR__ . '/../config/Database.php';
 class AuthController
 {
     private PDO $db;
+    private SessionManager $sessionManager;
 
-    public function __construct(PDO $db)
+    public function __construct(PDO $db, SessionManager $sessionManager)
     {
         $this->db = $db;
+        $this->sessionManager = $sessionManager;
+        $this->sessionManager->start();
     }
 
     public function handleRequest(): void
@@ -135,47 +138,41 @@ class AuthController
             return;
         }
 
-        $_SESSION['usuario'] = [
+        $userData = [
             'id_usuario' => (int) $usuario['id_usuario'],
             'nombre_completo' => $usuario['nombre_completo'],
             'correo' => $usuario['correo'],
             'rol' => $usuario['rol'],
         ];
 
+        $token = $this->sessionManager->createSession($userData);
+
         $this->sendResponse(200, [
             'success' => true,
             'message' => 'Inicio de sesión exitoso.',
-            'usuario' => $_SESSION['usuario'],
+            'usuario' => $userData,
+            'token' => $token,
         ]);
     }
 
     private function logout(): void
     {
-        $_SESSION = [];
-        if (ini_get('session.use_cookies')) {
-            $params = session_get_cookie_params();
-            setcookie(
-                session_name(),
-                '',
-                time() - 42000,
-                $params['path'],
-                $params['domain'],
-                $params['secure'],
-                $params['httponly']
-            );
-        }
-        session_destroy();
+        $this->sessionManager->destroy();
 
         $this->sendResponse(200, ['success' => true, 'message' => 'Sesión cerrada correctamente.']);
     }
 
     private function getSession(): void
     {
-        if (isset($_SESSION['usuario'])) {
+        $usuario = $this->sessionManager->getUser();
+        $token = $this->sessionManager->getToken();
+
+        if ($usuario !== null) {
             $this->sendResponse(200, [
                 'success' => true,
                 'authenticated' => true,
-                'usuario' => $_SESSION['usuario'],
+                'usuario' => $usuario,
+                'token' => $token,
             ]);
             return;
         }
@@ -184,6 +181,7 @@ class AuthController
             'success' => true,
             'authenticated' => false,
             'usuario' => null,
+            'token' => null,
         ]);
     }
 
@@ -196,7 +194,8 @@ class AuthController
 
 try {
     $database = new Database();
-    $controller = new AuthController($database->getConnection());
+    $sessionManager = new SessionManager();
+    $controller = new AuthController($database->getConnection(), $sessionManager);
     $controller->handleRequest();
 } catch (Throwable $exception) {
     http_response_code(500);

@@ -1,7 +1,7 @@
-Evidencia: GA7-220501096-AA2-EV01 - Codificación de módulos del software
+Evidencia: GA8-220501096-AA2-EV02 - Adaptación móvil / PWA responsive VitaPet
 Aprendiz: Brayhan Rafael Carcamo Osuna
 Ficha: 3186659 - Análisis y Desarrollo de Software (ADSO)
-Proyecto: VitaPet
+Proyecto: VitaPet (PHP 8 PDO + MySQL vitapet_db + HTML5/CSS3/JS)
 
 Enlace del repositorio GitHub:
 https://github.com/bracok2000-code/vitapet
