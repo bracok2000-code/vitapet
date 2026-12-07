@@ -232,8 +232,13 @@ class MascotaManager {
     }
 
     calculateAge(fechaNacimiento) {
-        if (!fechaNacimiento) return 'Edad desconocida';
+        if (!fechaNacimiento || String(fechaNacimiento).startsWith('0000-00-00')) {
+            return 'Edad no registrada';
+        }
         const birthDate = new Date(fechaNacimiento);
+        if (Number.isNaN(birthDate.getTime())) {
+            return 'Edad no registrada';
+        }
         const today = new Date();
         let years = today.getFullYear() - birthDate.getFullYear();
         const monthDiff = today.getMonth() - birthDate.getMonth();
