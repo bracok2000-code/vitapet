@@ -30,7 +30,11 @@ class MascotaController
                 $this->readMascotas();
                 break;
             case 'POST':
-                $this->createMascota();
+                if (strtoupper((string) ($_POST['_method'] ?? '')) === 'PUT') {
+                    $this->updateMascota();
+                } else {
+                    $this->createMascota();
+                }
                 break;
             case 'PUT':
                 $this->updateMascota();
@@ -83,11 +87,11 @@ class MascotaController
     }
 
     /**
-     * Inserción (CREATE) de una nueva mascota.
+     * Inserción (CREATE) de una nueva mascota (JSON o multipart/form-data con foto).
      */
     private function createMascota(): void
     {
-        $data = json_decode(file_get_contents('php://input') ?: '{}', true) ?? [];
+        $data = $this->parseRequestData();
         $validationError = $this->validateMascotaData($data);
 
         if ($validationError !== null) {
@@ -95,6 +99,14 @@ class MascotaController
             return;
         }
 
+        try {
+            $uploadedFoto = $this->handlePhotoUpload();
+        } catch (InvalidArgumentException|RuntimeException $exception) {
+            $this->sendResponse(400, ['success' => false, 'message' => $exception->getMessage()]);
+            return;
+        }
+
+        $foto = $uploadedFoto ?? (trim((string) ($data['foto'] ?? '')) ?: null);
         $idUsuario = $this->resolveUsuarioId($data);
 
         $stmt = $this->db->prepare(
@@ -110,22 +122,23 @@ class MascotaController
             ':sexo' => $data['sexo'],
             ':fecha_nacimiento' => $data['fecha_nacimiento'],
             ':peso' => ($data['peso'] !== '' && $data['peso'] !== null) ? (float) $data['peso'] : null,
-            ':foto' => trim((string) ($data['foto'] ?? '')) ?: null,
+            ':foto' => $foto,
         ]);
 
         $this->sendResponse(201, [
             'success' => true,
             'message' => 'Mascota registrada correctamente.',
             'id_mascota' => (int) $this->db->lastInsertId(),
+            'foto' => $foto,
         ]);
     }
 
     /**
-     * Actualización (UPDATE) de una mascota existente.
+     * Actualización (UPDATE) de una mascota existente preservando la foto previa si no se envía una nueva.
      */
     private function updateMascota(): void
     {
-        $data = json_decode(file_get_contents('php://input') ?: '{}', true) ?? [];
+        $data = $this->parseRequestData();
         $idMascota = (int) ($data['id_mascota'] ?? 0);
 
         if ($idMascota <= 0) {
@@ -139,28 +152,43 @@ class MascotaController
             return;
         }
 
-        $stmt = $this->db->prepare(
-            'UPDATE mascotas
-             SET nombre = :nombre,
-                 especie = :especie,
-                 id_raza = :id_raza,
-                 sexo = :sexo,
-                 fecha_nacimiento = :fecha_nacimiento,
-                 peso = :peso,
-                 foto = :foto
-             WHERE id_mascota = :id_mascota'
-        );
+        try {
+            $uploadedFoto = $this->handlePhotoUpload();
+        } catch (InvalidArgumentException|RuntimeException $exception) {
+            $this->sendResponse(400, ['success' => false, 'message' => $exception->getMessage()]);
+            return;
+        }
 
-        $stmt->execute([
+        $fotoToSave = $uploadedFoto ?? (trim((string) ($data['foto'] ?? '')) ?: null);
+
+        $params = [
             ':nombre' => trim((string) $data['nombre']),
             ':especie' => $data['especie'],
             ':id_raza' => (int) $data['id_raza'],
             ':sexo' => $data['sexo'],
             ':fecha_nacimiento' => $data['fecha_nacimiento'],
             ':peso' => ($data['peso'] !== '' && $data['peso'] !== null) ? (float) $data['peso'] : null,
-            ':foto' => trim((string) ($data['foto'] ?? '')) ?: null,
             ':id_mascota' => $idMascota,
-        ]);
+        ];
+
+        $fotoClause = '';
+        if ($fotoToSave !== null) {
+            $fotoClause = ",\n                 foto = :foto";
+            $params[':foto'] = $fotoToSave;
+        }
+
+        $stmt = $this->db->prepare(
+            "UPDATE mascotas
+             SET nombre = :nombre,
+                 especie = :especie,
+                 id_raza = :id_raza,
+                 sexo = :sexo,
+                 fecha_nacimiento = :fecha_nacimiento,
+                 peso = :peso{$fotoClause}
+             WHERE id_mascota = :id_mascota"
+        );
+
+        $stmt->execute($params);
 
         $this->sendResponse(200, [
             'success' => true,
@@ -197,6 +225,54 @@ class MascotaController
             'success' => true,
             'message' => 'Mascota eliminada correctamente.',
         ]);
+    }
+
+    private function parseRequestData(): array
+    {
+        if (!empty($_POST) || !empty($_FILES)) {
+            return $_POST;
+        }
+
+        return json_decode(file_get_contents('php://input') ?: '{}', true) ?? [];
+    }
+
+    /**
+     * Valida y guarda una foto subida mediante multipart/form-data en assets/uploads/.
+     */
+    private function handlePhotoUpload(): ?string
+    {
+        if (!isset($_FILES['foto']) || $_FILES['foto']['error'] === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+
+        if ($_FILES['foto']['error'] !== UPLOAD_ERR_OK) {
+            throw new RuntimeException('Error al subir la foto de la mascota.');
+        }
+
+        $maxBytes = 5 * 1024 * 1024;
+        if ((int) $_FILES['foto']['size'] > $maxBytes) {
+            throw new InvalidArgumentException('La foto no puede superar los 5 MB.');
+        }
+
+        $ext = strtolower(pathinfo((string) $_FILES['foto']['name'], PATHINFO_EXTENSION));
+        $allowedExt = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+        if (!in_array($ext, $allowedExt, true)) {
+            throw new InvalidArgumentException('Formato de imagen no permitido. Usa JPG, PNG, WEBP o GIF.');
+        }
+
+        $uploadDir = __DIR__ . '/../assets/uploads';
+        if (!is_dir($uploadDir) && !mkdir($uploadDir, 0775, true) && !is_dir($uploadDir)) {
+            throw new RuntimeException('No se pudo crear la carpeta de imágenes.');
+        }
+
+        $fileName = 'pet_' . bin2hex(random_bytes(8)) . '.' . $ext;
+        $destination = $uploadDir . '/' . $fileName;
+
+        if (!move_uploaded_file((string) $_FILES['foto']['tmp_name'], $destination)) {
+            throw new RuntimeException('No se pudo guardar la foto en el servidor.');
+        }
+
+        return 'assets/uploads/' . $fileName;
     }
 
     private function validateMascotaData(array $data): ?string

@@ -25,6 +25,7 @@ class MascotaManager {
         this.inputSexo = document.getElementById('petSexo');
         this.inputFechaNacimiento = document.getElementById('petFechaNacimiento');
         this.inputPeso = document.getElementById('petPeso');
+        this.inputFoto = document.getElementById('petFoto');
     }
 
     async init() {
@@ -123,9 +124,12 @@ class MascotaManager {
             const pesoTexto = mascota.peso ? ` • ${mascota.peso} kg` : '';
             const especieLabel = this.capitalize(mascota.especie);
             const sexoLabel = this.capitalize(mascota.sexo);
+            const fotoSrc = mascota.foto
+                ? `../../${String(mascota.foto).replace(/^\/+/, '')}`
+                : '../../assets/Logo-Vitapet2.png';
 
             card.innerHTML = `
-                <img src="../../assets/FondoMono.png" alt="${this.escapeHtml(mascota.nombre)}">
+                <img src="${this.escapeHtml(fotoSrc)}" alt="${this.escapeHtml(mascota.nombre)}" onerror="this.src='../../assets/Logo-Vitapet2.png'">
                 <h3>${this.escapeHtml(mascota.nombre)}</h3>
                 <p>${especieLabel} - ${this.escapeHtml(mascota.raza_nombre)} (${sexoLabel})</p>
                 <span>${edadTexto}${pesoTexto}</span>
@@ -163,6 +167,9 @@ class MascotaManager {
         this.inputSexo.value = mascota.sexo;
         this.inputFechaNacimiento.value = mascota.fecha_nacimiento;
         this.inputPeso.value = mascota.peso ?? '';
+        if (this.inputFoto) {
+            this.inputFoto.value = '';
+        }
         this.petModal.style.display = 'flex';
     }
 
@@ -176,21 +183,27 @@ class MascotaManager {
         const idMascota = this.inputId.value;
         const isEditing = Boolean(idMascota);
 
-        const payload = {
-            id_mascota: isEditing ? Number(idMascota) : undefined,
-            nombre: this.inputNombre.value.trim(),
-            especie: this.inputEspecie.value,
-            id_raza: Number(this.inputRaza.value),
-            sexo: this.inputSexo.value,
-            fecha_nacimiento: this.inputFechaNacimiento.value,
-            peso: this.inputPeso.value ? Number(this.inputPeso.value) : null,
-        };
+        const formData = new FormData();
+        if (isEditing) {
+            formData.append('id_mascota', String(Number(idMascota)));
+            formData.append('_method', 'PUT');
+        }
+        formData.append('nombre', this.inputNombre.value.trim());
+        formData.append('especie', this.inputEspecie.value);
+        formData.append('id_raza', String(Number(this.inputRaza.value)));
+        formData.append('sexo', this.inputSexo.value);
+        formData.append('fecha_nacimiento', this.inputFechaNacimiento.value);
+        if (this.inputPeso.value !== '') {
+            formData.append('peso', String(Number(this.inputPeso.value)));
+        }
+        if (this.inputFoto?.files?.[0]) {
+            formData.append('foto', this.inputFoto.files[0]);
+        }
 
         try {
             const response = await fetch(this.apiMascotas, {
-                method: isEditing ? 'PUT' : 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                method: 'POST',
+                body: formData,
             });
 
             const result = await response.json();
