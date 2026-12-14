@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - Vitapet</title>
+    <link rel="stylesheet" href="../../css/estilos.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h1 class="sidebar-title">Vitapet</h1>
+        <img src="../../assets/Logo-Vitapet2.png" class="sidebar-logo" alt="Logo Vitapet">
+
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">🐶 Mis Mascotas</a></li>
+                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li><a href="historial-medico.html">📄 Historial Médico</a></li>
+                <li><a href="vacunas.html">💉 Vacunas y Controles</a></li>
+                <li><a href="recordatorios.html">⏰ Recordatorios</a></li>
+                <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
+                <li><a href="biblioteca.html">📚 Biblioteca</a></li>
+                <li><a href="razas.html">🐕 Razas</a></li>
+                <li><a href="configuracion.html">⚙️ Configuración</a></li>
+                <li><a href="#" id="logoutBtn">🚪 Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+
+        <button class="admin-btn" style="background-color:#007b4f;">Panel Admin</button>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div class="titles">
+                <h1>🛡️ Panel Administrativo</h1>
+                <p>Control general de usuarios, métricas, razas y contenido educativo de VitaPet</p>
+            </div>
+        </div>
+
+        <h2 style="margin-top:24px;">📊 Estadísticas de la Plataforma</h2>
+        <div id="adminStats" class="cards"></div>
+
+        <h2 style="margin-top:30px;">⚡ Acciones Rápidas de Administrador</h2>
+        <div class="cards">
+            <div class="card" style="text-align:left;max-width:460px;">
+                <h3 style="text-align:center;">🐕 Agregar Nueva Raza</h3>
+                <form id="createRazaForm">
+                    <label for="razaNombre">Nombre de la Raza:</label>
+                    <input type="text" id="razaNombre" required placeholder="Ej. Golden Retriever">
+
+                    <label for="razaEspecie">Especie:</label><br>
+                    <select id="razaEspecie" required style="width:100%;padding:10px;margin:8px 0 16px;border-radius:8px;border:1px solid #d1d5db;">
+                        <option value="perro">Perro</option>
+                        <option value="gato">Gato</option>
+                        <option value="ave">Ave</option>
+                    </select>
+
+                    <button type="submit">➕ Agregar Raza</button>
+                </form>
+            </div>
+
+            <div class="card" style="text-align:left;max-width:460px;">
+                <h3 style="text-align:center;">📚 Publicar Tip o Enfermedad</h3>
+                <form id="createTipForm">
+                    <label for="tipTitulo">Título:</label>
+                    <input type="text" id="tipTitulo" required placeholder="Ej. Cuidado dental en perros">
+
+                    <label for="tipTipo">Categoría:</label><br>
+                    <select id="tipTipo" required style="width:100%;padding:10px;margin:8px 0 16px;border-radius:8px;border:1px solid #d1d5db;">
+                        <option value="tip">Tip de Cuidado</option>
+                        <option value="enfermedad">Enfermedad</option>
+                    </select>
+
+                    <label for="tipDescripcion">Descripción:</label>
+                    <textarea id="tipDescripcion" rows="3" required placeholder="Escribe la recomendación o información..." style="width:100%;padding:10px;margin:8px 0 16px;border-radius:8px;border:1px solid #d1d5db;font-family:inherit;"></textarea>
+
+                    <button type="submit">📢 Publicar en Biblioteca</button>
+                </form>
+            </div>
+        </div>
+
+        <h2 style="margin-top:30px;">👥 Gestión de Usuarios</h2>
+        <div id="adminUsers" class="cards"></div>
+
+    </main>
+
+</div>
+
+<div id="logoutModal" class="modal">
+    <div class="modal-content">
+        <h2>¿Cerrar sesión?</h2>
+        <p>¿Estás seguro que deseas salir de Vitapet?</p>
+
+        <div class="modal-actions">
+            <button id="cancelLogout">Cancelar 🐶</button>
+            <button id="confirmLogout" class="danger">Sí, salir 😿</button>
+        </div>
+    </div>
+</div>
+
+<script src="../../js/ui.js"></script>
+<script src="../../js/admin.js"></script>
+</body>
+</html>

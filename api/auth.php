@@ -50,6 +50,11 @@ class AuthController
                 $this->login($payload);
                 return;
             }
+
+            if ($action === 'change_password') {
+                $this->changePassword($payload);
+                return;
+            }
         }
 
         $this->sendResponse(400, ['success' => false, 'message' => 'Acción no válida.']);
@@ -153,6 +158,54 @@ class AuthController
             'usuario' => $userData,
             'token' => $token,
         ]);
+    }
+
+    private function changePassword(array $data): void
+    {
+        $sessionUser = $this->sessionManager->getUser();
+        if ($sessionUser === null) {
+            $this->sendResponse(401, ['success' => false, 'message' => 'Debes iniciar sesión para cambiar la contraseña.']);
+            return;
+        }
+
+        $contrasenaActual = (string) ($data['contrasena_actual'] ?? '');
+        $contrasenaNueva = (string) ($data['contrasena_nueva'] ?? '');
+
+        if ($contrasenaActual === '' || $contrasenaNueva === '') {
+            $this->sendResponse(400, ['success' => false, 'message' => 'Completa la contraseña actual y la nueva.']);
+            return;
+        }
+
+        if (strlen($contrasenaNueva) < 6) {
+            $this->sendResponse(400, ['success' => false, 'message' => 'La nueva contraseña debe tener al menos 6 caracteres.']);
+            return;
+        }
+
+        $stmt = $this->db->prepare('SELECT contrasena FROM usuarios WHERE id_usuario = :id LIMIT 1');
+        $stmt->execute([':id' => (int) $sessionUser['id_usuario']]);
+        $usuario = $stmt->fetch();
+
+        if (!$usuario) {
+            $this->sendResponse(404, ['success' => false, 'message' => 'Usuario no encontrado.']);
+            return;
+        }
+
+        $isCurrentValid = password_verify($contrasenaActual, $usuario['contrasena'])
+            || hash_equals($usuario['contrasena'], $contrasenaActual);
+
+        if (!$isCurrentValid) {
+            $this->sendResponse(401, ['success' => false, 'message' => 'La contraseña actual es incorrecta.']);
+            return;
+        }
+
+        $newHash = password_hash($contrasenaNueva, PASSWORD_DEFAULT);
+        $stmtUpdate = $this->db->prepare('UPDATE usuarios SET contrasena = :contrasena WHERE id_usuario = :id');
+        $stmtUpdate->execute([
+            ':contrasena' => $newHash,
+            ':id' => (int) $sessionUser['id_usuario'],
+        ]);
+
+        $this->sendResponse(200, ['success' => true, 'message' => 'Contraseña actualizada correctamente.']);
     }
 
     private function logout(): void

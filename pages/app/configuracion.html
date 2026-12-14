@@ -46,48 +46,53 @@
 
         <div class="cards">
 
-            <div class="card">
-                <h3>👤 Perfil</h3>
-                <p>Actualiza tu nombre y correo electrónico.</p>
+            <div class="card" style="text-align:left;max-width:440px;">
+                <h3 style="text-align:center;">👤 Mi Perfil</h3>
+                <p style="text-align:center;">Información de tu cuenta en VitaPet (correo de acceso en solo lectura).</p>
 
-                <div class="actions">
-                    <button>Editar perfil</button>
-                </div>
+                <label for="perfilNombre">Nombre Completo:</label>
+                <input type="text" id="perfilNombre" readonly style="background:#f1f5f9;">
+
+                <label for="perfilCorreo">Correo Electrónico:</label>
+                <input type="email" id="perfilCorreo" readonly style="background:#f1f5f9;">
+
+                <label for="perfilRol">Rol en el sistema:</label>
+                <input type="text" id="perfilRol" readonly style="background:#f1f5f9;">
             </div>
 
-            <div class="card">
-                <h3>🔒 Seguridad</h3>
-                <p>Cambia tu contraseña y gestiona el acceso a tu cuenta.</p>
+            <div class="card" style="text-align:left;max-width:440px;">
+                <h3 style="text-align:center;">🔒 Cambiar Contraseña</h3>
+                <p style="text-align:center;">Actualiza tu contraseña de acceso de forma segura.</p>
 
-                <div class="actions">
-                    <button>Cambiar contraseña</button>
-                </div>
+                <form id="changePasswordForm">
+                    <label for="currentPassword">Contraseña Actual:</label>
+                    <input type="password" id="currentPassword" required placeholder="••••••••">
+
+                    <label for="newPassword">Nueva Contraseña:</label>
+                    <input type="password" id="newPassword" required minlength="6" placeholder="Mínimo 6 caracteres">
+
+                    <label for="confirmNewPassword">Confirmar Nueva Contraseña:</label>
+                    <input type="password" id="confirmNewPassword" required minlength="6" placeholder="Repite la nueva contraseña">
+
+                    <button type="submit">Actualizar Contraseña</button>
+                </form>
             </div>
 
             <div class="card">
                 <h3>🔔 Notificaciones</h3>
-                <p>Configura alertas por correo electrónico y notificaciones push.</p>
+                <p>Consulta tus alertas de vacunas, baños y recordatorios pendientes.</p>
 
                 <div class="actions">
-                    <button>Administrar</button>
+                    <button type="button" onclick="window.location.href='notificaciones.html'">Ir a Notificaciones</button>
                 </div>
             </div>
 
             <div class="card">
                 <h3>📅 Calendario</h3>
-                <p>Gestiona la sincronización con tu calendario personal.</p>
+                <p>Revisa los próximos eventos y controles de tus mascotas.</p>
 
                 <div class="actions">
-                    <button>Configurar</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3>🌙 Apariencia</h3>
-                <p>Personaliza el aspecto visual de la aplicación.</p>
-
-                <div class="actions">
-                    <button>Personalizar</button>
+                    <button type="button" onclick="window.location.href='calendario.html'">Ir a Calendario</button>
                 </div>
             </div>
 
@@ -111,6 +116,7 @@
 </div>
 
 <script src="../../js/ui.js"></script>
+<script src="../../js/perfil.js"></script>
 
 </body>
 </html>
