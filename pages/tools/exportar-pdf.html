@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exportar PDF - Vitapet</title>
     <link rel="stylesheet" href="../../css/estilos.css">
+    <style>
+        @media print {
+            .sidebar, .header, .form-box, .modal { display: none !important; }
+            .main-content { padding: 0 !important; }
+            #reportPreview { box-shadow: none !important; margin: 0 !important; max-width: 100% !important; }
+        }
+        #reportPreview table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 13px; }
+        #reportPreview th, #reportPreview td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+        #reportPreview th { background: #dcfce7; color: #14532d; }
+    </style>
 </head>
 
 <body>
@@ -48,35 +58,32 @@
             </div>
         </div>
 
-        <div class="form-box">
+        <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:20px;">
+            <div class="form-box">
+                <label for="pet">Mascota</label>
+                <select id="pet" style="width:100%;padding:10px;margin:8px 0 16px;border-radius:8px;border:1px solid #d1d5db;"></select>
 
-            <label for="pet">Mascota</label>
-            <select id="pet">
-                <option>Mono</option>
-            </select>
+                <label>Información a incluir</label>
 
-            <br><br>
+                <div class="export-options" style="margin:8px 0 16px;">
+                    <label><input type="checkbox" id="incHistorial" checked style="width:auto;margin:4px;"> Historial médico</label><br>
+                    <label><input type="checkbox" id="incVacunas" checked style="width:auto;margin:4px;"> Vacunas y controles</label><br>
+                    <label><input type="checkbox" id="incRecordatorios" style="width:auto;margin:4px;"> Recordatorios</label><br>
+                    <label><input type="checkbox" id="incBanos" style="width:auto;margin:4px;"> Baños</label>
+                </div>
 
-            <label>Información a incluir</label>
+                <label for="startDate">Fecha inicial (opcional)</label>
+                <input type="date" id="startDate">
 
-            <div class="export-options">
-                <label><input type="checkbox" checked> Historial médico</label><br>
-                <label><input type="checkbox" checked> Vacunas y controles</label><br>
-                <label><input type="checkbox"> Recordatorios</label><br>
-                <label><input type="checkbox"> Peso y crecimiento</label><br>
-                <label><input type="checkbox"> Baños</label>
+                <label for="endDate">Fecha final (opcional)</label>
+                <input type="date" id="endDate">
+
+                <button type="button" id="btnGenerarPdf">🖨️ Imprimir / Guardar PDF</button>
             </div>
 
-            <br>
-
-            <label for="startDate">Fecha inicial</label>
-            <input type="date" id="startDate">
-
-            <label for="endDate">Fecha final</label>
-            <input type="date" id="endDate">
-
-            <button type="button">📥 Generar PDF</button>
-
+            <div id="reportPreview" class="card" style="flex:1;min-width:340px;max-width:780px;text-align:left;margin:0;">
+                <p>Cargando ficha clínica de la mascota...</p>
+            </div>
         </div>
 
     </main>
@@ -97,6 +104,7 @@
 </div>
 
 <script src="../../js/ui.js"></script>
+<script src="../../js/exportar.js"></script>
 
 </body>
 </html>

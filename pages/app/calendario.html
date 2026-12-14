@@ -43,30 +43,16 @@
                 <p>Visualiza los eventos importantes de tus mascotas</p>
             </div>
 
-            <button class="add-btn">+ Nuevo Evento</button>
+            <button class="add-btn" id="newEventBtn">+ Nuevo Evento</button>
         </div>
 
-        <div class="cards">
-
-            <div class="card">
-                <h3>📅 Agosto 2026</h3>
-
-                <p>20 • 💉 Vacuna antirrábica - Mono</p>
-                <p>25 • 🛁 Baño programado - Mono</p>
-                <p>30 • 💊 Medicamento - Mono</p>
-
-            </div>
-
-            <div class="card">
-                <h3>🔔 Próximos eventos</h3>
-
-                <p>💉 Vacuna en 5 días</p>
-                <p>🛁 Baño en 10 días</p>
-                <p>💊 Medicamento en 15 días</p>
-
-            </div>
-
+        <div class="tabs" style="margin:18px 0;display:flex;gap:10px;">
+            <button type="button" class="tab active" data-filter="todos">📅 Todos</button>
+            <button type="button" class="tab" data-filter="vacuna">💉 Vacunas</button>
+            <button type="button" class="tab" data-filter="recordatorio">⏰ Recordatorios</button>
         </div>
+
+        <div class="cards" id="calendarioCards"></div>
 
     </main>
 
@@ -86,6 +72,7 @@
 </div>
 
 <script src="../../js/ui.js"></script>
+<script src="../../js/calendario.js"></script>
 
 </body>
 </html>
